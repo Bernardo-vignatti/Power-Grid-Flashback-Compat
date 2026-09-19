@@ -1,0 +1,58 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+issueTrackerURL = "${mod_issues_url}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+credits = "patryk3211 and contributors for Create: Power Grid, moulberry for Flashback, tatuto-riku for Create: Flashback."
+displayURL = "${mod_page_url}"
+logoFile = "icon.png"
+description = '''
+Makes Create: Power Grid work with Flashback replays.
+
+- Fixes the crash (NullPointerException in BaseWireEntity) when the replay camera flies near wires.
+- Wires and power cords are recorded and show up in replays, even after seeking.
+- Voltmeters, ammeters and other gauges show the recorded values instead of jumping around.
+- Power Grid's simulation and block entities are frozen inside the replay, so nothing overheats,
+  burns out or explodes there: what you see is exactly what was recorded.
+
+Recordings made before installing this mod don't contain wire data; record them again.
+'''
+
+[[mixins]]
+config = "mixins.${mod_id}.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+# Optional so the game still loads without it; the mod then simply does nothing
+# (the mixin config is marked "required": false).
+[[dependencies.${mod_id}]]
+modId = "powergrid"
+type = "optional"
+versionRange = "${powergrid_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+# Flashback comes through Sinytra Connector; load after it (same as create_flashback).
+[[dependencies.${mod_id}]]
+modId = "flashback"
+type = "optional"
+versionRange = "${flashback_version_range}"
+ordering = "AFTER"
+side = "CLIENT"

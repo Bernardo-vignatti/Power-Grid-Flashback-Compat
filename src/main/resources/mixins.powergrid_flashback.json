@@ -1,0 +1,23 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.bernardo.powergridflashback.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BaseWireEntityMixin",
+    "LevelMixin",
+    "PacketSetAccessor",
+    "PacketSetMixin",
+    "WorldNetworksMixin"
+  ],
+  "client": [
+    "BlockWireRendererMixin",
+    "CordRendererMixin",
+    "HangingWireRendererMixin",
+    "flashback.RecorderMixin",
+    "flashback.ReplayServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
