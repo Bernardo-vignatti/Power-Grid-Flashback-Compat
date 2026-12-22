@@ -1,17 +1,40 @@
-<p align="center"><img src="art/icon.png" width="160" alt="Power Grid: Flashback Compat"></p>
+<div align="center">
 
-<h1 align="center">Power Grid: Flashback Compat</h1>
+<img src="art/icon.png" width="128" alt="Power Grid: Flashback Compat">
 
-<p align="center">Makes <a href="https://modrinth.com/mod/power-grid">Create: Power Grid</a> work with <a href="https://modrinth.com/mod/flashback">Flashback</a> replays on NeoForge 1.21.1.</p>
+# Power Grid: Flashback Compat
+
+**Makes [Create: Power Grid](https://modrinth.com/mod/power-grid) work with [Flashback](https://modrinth.com/mod/flashback) replays.**<br>
+Fixes the replay crash and records what wires and gauges were really doing.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-e0a030)](LICENSE)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62b47a)
+![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x-d7742f)
+![Java](https://img.shields.io/badge/Java-21-437291?logo=openjdk&logoColor=white)
+![Side](https://img.shields.io/badge/side-client-4c6ef5)
+
+[**Download**](https://github.com/Bernardo-vignatti/Power-Grid-Flashback-Compat/releases/latest) · [Changelog](CHANGELOG.md)
+
+</div>
+
+## Why it exists
+
+Recording a world with Power Grid used to crash the replay as soon as the camera flew near a wire. Even without a crash, wires were missing and gauges showed wrong values. This mod fixes that without changing Power Grid or Flashback.
 
 ## Features
 
-- Fixes the replay crash `NullPointerException ... because "this.wireEntry" is null` in `BaseWireEntity`.
-- Wires and power cords are recorded and show up in replays, even after seeking.
-- Gauges (voltmeter, ammeter, ...) show the recorded values instead of oscillating.
-- Power Grid's simulation and block entities are frozen on Flashback's replay server, so the replay shows exactly what was recorded.
+| | |
+|---|---|
+| 💥 **No replay crash** | Fixes the `NullPointerException` caused by `this.wireEntry` being null in `BaseWireEntity`. |
+| 🔌 **Wires in replays** | Wires and power cords are recorded and show up, even after seeking. |
+| 📟 **Correct gauges** | Voltmeters, ammeters and others show the recorded values instead of oscillating. |
+| 🧊 **Frozen simulation** | Power Grid does not simulate on the replay server, so you see exactly what was recorded. |
 
-Client-side only. Recordings made before installing the mod don't contain wire data and must be recorded again.
+## Installation
+
+1. Install the versions listed below.
+2. Put the jar from the [latest release](https://github.com/Bernardo-vignatti/Power-Grid-Flashback-Compat/releases/latest) in your `mods` folder. It is client-side only.
+3. Record again: recordings made before the mod have no wire data.
 
 ## Compatibility
 
@@ -24,6 +47,16 @@ Client-side only. Recordings made before installing the mod don't contain wire d
 | Create: Flashback | 1.0.3 (recommended) |
 
 ## How it works
+
+```mermaid
+flowchart LR
+  A[Power Grid packets] --> B[RecorderMixin<br>independent copy]
+  B --> C[(Flashback<br>recording)]
+  C --> D[ReplayServerMixin<br>data per wire]
+  D --> E[Wires and gauges<br>in the replay]
+  F[Replay server] -. read-only .-> E
+```
+
 
 | Where | Mixin | What it does |
 |---|---|---|
@@ -49,6 +82,11 @@ To regenerate the icon from Power Grid's logo:
 ```bash
 java art/IconGen.java <path-to-powergrid-icon.png> art/out
 ```
+
+## Known limitations
+
+- Built and used against the versions in the table. Other versions may need changes.
+- There is no automated test suite: replays have to be checked in the game.
 
 ## License
 
